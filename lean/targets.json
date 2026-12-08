@@ -24,6 +24,30 @@
           "value": "本题问，当允许项被限制在任意有限斐波那契索引区间内时，按项数模 3 分类的分拆计数是否仍然均衡。乘积恒等式刻画三个余数类中是否始终至少有两个计数相等。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints are included, singleton intervals are allowed, and all residue counts are zero if the target has no partition.",
+        "correspondence": {
+          "conclusion": "The proposition is the conjunction of r_i − r_j ≤ 1 for every ordered residue pair and (r_0 − r_1)(r_0 − r_2)(r_1 − r_2) = 0.",
+          "correspondence": "Map position k in Finset.range (b - a + 1) to f_(a+k). This is a bijection onto M(a,b), preserving selected weights, sums and cardinality. Both filters and both integer conclusions therefore have the same meaning as the paper.",
+          "definitions": "Position k has weight Nat.fib ((a - 1) + k + 2) = f_(a+k) and 0 ≤ k < b - a + 1. The powerset counts each subset once. The recurrence and f_1 = 1, f_2 = 2 identify f_j with Nat.fib (j + 1), and strict increase makes subsets of positions equivalent to subsets of allowed parts.",
+          "hypotheses": "The outer assumptions are 0 < a, a ≤ b and 0 < n. These describe exactly the positive integer indices and target in the paper.",
+          "reviewer": "site-review-LX31-6NZ-ps0dqcTgU21ImXUWluzbC6gZQnOOKrXfK8",
+          "scope": "Conjecture 3.3 is the sole unresolved item posed in the fixed edition. Its two clauses share one definition and domain. The displayed integer product is a consequence of the pairwise bound and is retained as stated.",
+          "source_statement": "F. V. Weinstein, On a Theorem of J. Shallit Concerning Fibonacci Partitions, DOI 10.46298/cm.10769, §3 Conjecture 3.3, printed p. 207, with §1, p. 203. The arXiv:2009.03725v5 text agrees."
+        },
+        "dependencies": "Section 1 defines the sequence and partitions. Conjecture 3.3 defines the restrictions and residues. The frozen Lean target imports Mathlib for natural Fibonacci numbers and finite subset enumeration.",
+        "domains": "a, b and n are natural numbers under positivity and order guards. The residues range over 0, 1 and 2. Differences and their product are over ℤ.",
+        "evidence": {
+          "audit_sha256": "1bc01cd55e00894d927c2834638def8281b5ec50e46d13fd510ca724e1ce8b4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "adc18f0e1fcfc8b5afddf24bb3de1f595818c10401b00ddf5a6d1fea3939f016"
+        },
+        "nonvacuity": "At a = b = n = 1 the counts (r_0,r_1,r_2) are (0,1,0). At a = b = 1 and n = 2 all three counts vanish.",
+        "preparer": "site-publication-e89ab90119af7260dc8804bb9fc013bd0feb058d",
+        "reviewer": "site-review-LX31-6NZ-ps0dqcTgU21ImXUWluzbC6gZQnOOKrXfK8",
+        "source_sha256": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03",
+        "target_digest": "e673e426b4d115e39224a0b6392bfd0fe48edab646c1cfbe869dfe10e29cff54"
+      },
       "source": {
         "authors": [
           "F. V. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "e89ab90119af7260dc8804bb9fc013bd0feb058d",
         "sha256": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e673e426b4d115e39224a0b6392bfd0fe48edab646c1cfbe869dfe10e29cff54"
     }
   }
