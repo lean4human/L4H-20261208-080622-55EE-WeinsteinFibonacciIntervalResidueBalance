@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $i\\in\\{0,1,2\\}$, let $r_i$ be the number of unordered partitions of $n$ into distinct terms of $M(a,b)$ whose number of parts is congruent to $i$ modulo $3$.",
+      "id": "distinct-parts-and-residue",
+      "lean_fragment": "def weinsteinIntervalResidueCount (shift len n i : ℕ) : ℕ :=\n  let partitions := (Finset.range len).powerset.filter\n    (fun s => (∑ k ∈ s, Nat.fib (shift + k + 2)) = n)\n  (partitions.filter (fun s => s.card % 3 = i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a,b,n\\in\\mathbb{Z}$ with $1\\le a\\le b$ and $n>0$. The Fibonacci terms satisfy $f_1=1$, $f_2=2$, and $f_{k+2}=f_{k+1}+f_k$ for every integer $k\\ge 1$.",
+      "id": "positive-inclusive-interval",
+      "lean_fragment": "∀ a b n : ℕ, 0 < a → a ≤ b → 0 < n →\n    let r := weinsteinIntervalResidueCount (a - 1) (b - a + 1) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$r_i-r_j\\le 1\\qquad\\text{for all }i,j\\in\\{0,1,2\\}.$$",
+      "id": "ordered-difference-bound",
+      "lean_fragment": "(∀ i j : ℕ, i < 3 → j < 3 → (r i : ℤ) - (r j : ℤ) ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(r_0-r_1)(r_0-r_2)(r_1-r_2)=0.$$",
+      "id": "vanishing-product",
+      "lean_fragment": "((r 0 : ℤ) - (r 1 : ℤ)) * ((r 0 : ℤ) - (r 2 : ℤ)) *\n        ((r 1 : ℤ) - (r 2 : ℤ)) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e89ab90119af7260dc8804bb9fc013bd0feb058d",
+  "reading": {
+    "en": {
+      "contribution": "The target counts subsets of the allowed positions for every positive inclusive index interval and positive target. It retains both the ordered difference bound and the vanishing product from Conjecture 3.3.",
+      "credit": "F. V. Weinstein posed Conjecture 3.3 in arXiv:2009.03725v3 on 6 February 2021. It appears in v5 and in Communications in Mathematics, DOI 10.46298/cm.10769, on printed page 207. Shallit’s Theorem 2 and Weinstein’s Theorem 3.1 concern unrestricted partitions. The later TrureTuring theorem WeinsteinFullClaim.result proves both interval assertions at revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+      "motivation": "Weinstein asks whether restricting the available Fibonacci part sizes to any consecutive index interval preserves balance among the three counts by number of parts modulo three.",
+      "statement": "Let $M(a,b)=\\{f_a,f_{a+1},\\ldots,f_b\\}$. For each $i\\in\\{0,1,2\\}$, let $r_i$ be the number of unordered partitions of $n$ into distinct terms of $M(a,b)$ whose number of parts is congruent to $i$ modulo $3$. For every interval and target satisfying the assumptions, prove both assertions.\n\n$$r_i-r_j\\le 1\\qquad\\text{for all }i,j\\in\\{0,1,2\\}.$$\n\n$$(r_0-r_1)(r_0-r_2)(r_1-r_2)=0.$$",
+      "title": "Weinstein’s Conjecture 3.3 on Fibonacci Partitions in an Index Interval"
+    },
+    "zh": {
+      "contribution": "冻结目标对任意正整数闭区间和正整数目标计算满足条件的子集数，逐项保留猜想 3.3 的有序计数差上界和乘积为零的等式。",
+      "credit": "F. V. Weinstein 于 2021 年 2 月 6 日在 arXiv:2009.03725v3 提出猜想 3.3。v5 和期刊版 DOI 10.46298/cm.10769 第 207 页均保留该猜想。Shallit 定理 2 和 Weinstein 定理 3.1 讨论无区间限制的分拆。TrureTuring 在固定提交 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 的 WeinsteinFullClaim.result 证明了区间版的两个结论。",
+      "motivation": "Weinstein 问，当分拆只允许使用一个有限斐波那契索引区间中的项时，按项数模三分类得到的三个计数是否仍然均衡。",
+      "statement": "令 $M(a,b)=\\{f_a,f_{a+1},\\ldots,f_b\\}$。对每个 $i\\in\\{0,1,2\\}$，令 $r_i$ 为把 $n$ 写成 $M(a,b)$ 中互不相同的项的无序和、且项数模 $3$ 余 $i$ 的分拆数。对满足假设的每组区间与目标，证明以下两个结论。\n\n$$r_i-r_j\\le 1\\qquad\\text{对所有 }i,j\\in\\{0,1,2\\}.$$\n\n$$(r_0-r_1)(r_0-r_2)(r_1-r_2)=0.$$",
+      "title": "Weinstein 猜想 3.3：斐波那契索引区间内的分拆计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080622-55EE-WeinsteinFibonacciIntervalResidueBalance",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included, singleton intervals are allowed, and all residue counts are zero if the target has no partition.",
+    "correspondence": {
+      "conclusion": "The proposition is the conjunction of r_i − r_j ≤ 1 for every ordered residue pair and (r_0 − r_1)(r_0 − r_2)(r_1 − r_2) = 0.",
+      "correspondence": "Map position k in Finset.range (b - a + 1) to f_(a+k). This is a bijection onto M(a,b), preserving selected weights, sums and cardinality. Both filters and both integer conclusions therefore have the same meaning as the paper.",
+      "definitions": "Position k has weight Nat.fib ((a - 1) + k + 2) = f_(a+k) and 0 ≤ k < b - a + 1. The powerset counts each subset once. The recurrence and f_1 = 1, f_2 = 2 identify f_j with Nat.fib (j + 1), and strict increase makes subsets of positions equivalent to subsets of allowed parts.",
+      "hypotheses": "The outer assumptions are 0 < a, a ≤ b and 0 < n. These describe exactly the positive integer indices and target in the paper.",
+      "reviewer": "site-review-LX31-6NZ-ps0dqcTgU21ImXUWluzbC6gZQnOOKrXfK8",
+      "scope": "Conjecture 3.3 is the sole unresolved item posed in the fixed edition. Its two clauses share one definition and domain. The displayed integer product is a consequence of the pairwise bound and is retained as stated.",
+      "source_statement": "F. V. Weinstein, On a Theorem of J. Shallit Concerning Fibonacci Partitions, DOI 10.46298/cm.10769, §3 Conjecture 3.3, printed p. 207, with §1, p. 203. The arXiv:2009.03725v5 text agrees."
+    },
+    "dependencies": "Section 1 defines the sequence and partitions. Conjecture 3.3 defines the restrictions and residues. The frozen Lean target imports Mathlib for natural Fibonacci numbers and finite subset enumeration.",
+    "domains": "a, b and n are natural numbers under positivity and order guards. The residues range over 0, 1 and 2. Differences and their product are over ℤ.",
+    "nonvacuity": "At a = b = n = 1 the counts (r_0,r_1,r_2) are (0,1,0). At a = b = 1 and n = 2 all three counts vanish.",
+    "preparer": "site-publication-e89ab90119af7260dc8804bb9fc013bd0feb058d",
+    "reviewer": "site-review-LX31-6NZ-ps0dqcTgU21ImXUWluzbC6gZQnOOKrXfK8",
+    "source_sha256": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03",
+    "target_digest": "e673e426b4d115e39224a0b6392bfd0fe48edab646c1cfbe869dfe10e29cff54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. V. Weinstein"
+    ],
+    "locator": "F. V. Weinstein, On a Theorem of J. Shallit Concerning Fibonacci Partitions (DOI 10.46298/cm.10769), §3, Conjecture 3.3, printed p. 207 (PDF p. 5), with the Fibonacci partition convention in §1, p. 203.",
+    "path": "README.md",
+    "prior_credit": "Weinstein posed the interval conjecture. Shallit’s Theorem 2 proves cyclic difference bounds for unrestricted partitions. Weinstein’s Theorem 3.1 proves that the corresponding unrestricted generating polynomial is 3-special. The cited TrureTuring revision formally proves both clauses on every positive inclusive interval in `WeinsteinFullClaim.result`.",
+    "revision": "e89ab90119af7260dc8804bb9fc013bd0feb058d",
+    "sha256": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03"
+  },
+  "source_digest": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03",
+  "sources": {
+    "README.md": {
+      "sha256": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped BigOperators\n\n/-- Count subsets of the `len` positions with weights `Nat.fib (shift + k + 2)`\nwhose sum is `n` and whose cardinality has remainder `i` modulo three. -/\ndef weinsteinIntervalResidueCount (shift len n i : ℕ) : ℕ :=\n  let partitions := (Finset.range len).powerset.filter\n    (fun s => (∑ k ∈ s, Nat.fib (shift + k + 2)) = n)\n  (partitions.filter (fun s => s.card % 3 = i)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b n : ℕ, 0 < a → a ≤ b → 0 < n →\n    let r := weinsteinIntervalResidueCount (a - 1) (b - a + 1) n\n    (∀ i j : ℕ, i < 3 → j < 3 → (r i : ℤ) - (r j : ℤ) ≤ 1) ∧\n      ((r 0 : ℤ) - (r 1 : ℤ)) * ((r 0 : ℤ) - (r 2 : ℤ)) *\n        ((r 1 : ℤ) - (r 2 : ℤ)) = 0\n",
+    "state": "preparing",
+    "target_digest": "e673e426b4d115e39224a0b6392bfd0fe48edab646c1cfbe869dfe10e29cff54"
+  },
+  "target_id": "proposition"
+}
