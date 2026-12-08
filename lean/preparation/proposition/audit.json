@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton interval has one available position. With no partition the filter is empty for each residue. The empty subset contributes only at target zero.",
+      "clause": "distinct-parts-and-residue",
+      "conclusion": "Each selected subset contributes one to its cardinality residue count.",
+      "definitions": "Position k has weight Nat.fib ((a - 1) + k + 2) = f_(a+k) and 0 ≤ k < b - a + 1. The powerset counts each subset once. The recurrence and f_1 = 1, f_2 = 2 identify f_j with Nat.fib (j + 1), and strict increase makes subsets of positions equivalent to subsets of allowed parts.",
+      "dependencies": "Mathlib natural Fibonacci sequence and finite powersets, sums and cardinalities. The mathematical source is §1, p. 203 and Conjecture 3.3, p. 207.",
+      "hypotheses": "The subset sum equals n and the subset cardinality has remainder i modulo three. The paper gives the distinct, unordered parts convention in §1.",
+      "nonvacuity": "At a = b = n = 1 the counts (r_0,r_1,r_2) are (0,1,0). At a = b = 1 and n = 2 all three counts vanish.",
+      "quantifiers": "The helper takes natural shift, interval length, target, and residue. The target applies it to every positive interval and positive target, and uses residues 0, 1 and 2.",
+      "scope_and_credit": "F. V. Weinstein, Conjecture 3.3, printed page 207. The conjecture first appears among arXiv versions in v3 on 6 February 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural subtractions are exact under 0 < a and a ≤ b. When a = b the length is one. The target n need not be representable.",
+      "clause": "positive-inclusive-interval",
+      "conclusion": "The first allowed part is f_a and the last is f_b. Both clauses use the same r.",
+      "definitions": "Position k has weight Nat.fib ((a - 1) + k + 2) = f_(a+k) and 0 ≤ k < b - a + 1. The powerset counts each subset once. The recurrence and f_1 = 1, f_2 = 2 identify f_j with Nat.fib (j + 1), and strict increase makes subsets of positions equivalent to subsets of allowed parts.",
+      "dependencies": "The indexing conversion follows from the initial values and recurrence in §1. The interval and positivity are in Conjecture 3.3.",
+      "hypotheses": "The outer assumptions are 0 < a, a ≤ b and 0 < n. These describe exactly the positive integer indices and target in the paper.",
+      "nonvacuity": "At a = b = n = 1 the counts (r_0,r_1,r_2) are (0,1,0). At a = b = 1 and n = 2 all three counts vanish.",
+      "quantifiers": "Every positive integer triple (a,b,n) with a ≤ b is represented by natural numerals under the stated hypotheses.",
+      "scope_and_credit": "F. V. Weinstein, Conjecture 3.3, printed page 207. The conjecture first appears among arXiv versions in v3 on 6 February 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices give zero. A lower count in the first slot gives a nonpositive difference. With no partitions all nine differences are zero.",
+      "clause": "ordered-difference-bound",
+      "conclusion": "Every ordered signed difference is at most one. Reversing the ordered pair gives the corresponding lower bound.",
+      "definitions": "The natural counts are coerced to integers before subtraction.",
+      "dependencies": "Conjecture 3.3 supplies the interval assertion. Shallit’s Theorem 2 and Weinstein’s Theorem 3.1 cover unrestricted partitions.",
+      "hypotheses": "The outer assumptions are 0 < a, a ≤ b and 0 < n. These describe exactly the positive integer indices and target in the paper.",
+      "nonvacuity": "At a = b = n = 1 the ordered difference r_1 − r_0 equals one.",
+      "quantifiers": "The two natural binders with bounds i < 3 and j < 3 enumerate all nine ordered pairs of residues.",
+      "scope_and_credit": "F. V. Weinstein, Conjecture 3.3, printed page 207. The conjecture first appears among arXiv versions in v3 on 6 February 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three factors vanish for no partitions. For (0,1,0) exactly the middle factor vanishes.",
+      "clause": "vanishing-product",
+      "conclusion": "The three-factor signed product equals zero. In ℤ this is equivalent to equality of at least two counts.",
+      "definitions": "All factors are differences of counts cast to ℤ, with ordered pairs (0,1), (0,2), and (1,2).",
+      "dependencies": "The second sentence of Conjecture 3.3 states the identity. For integer counts the ordered pair bound also implies it, since all three counts lie in at most two consecutive values.",
+      "hypotheses": "The outer assumptions are 0 < a, a ≤ b and 0 < n. These describe exactly the positive integer indices and target in the paper.",
+      "nonvacuity": "At a = b = n = 1 the counts (r_0,r_1,r_2) are (0,1,0). At a = b = 1 and n = 2 all three counts vanish.",
+      "quantifiers": "The product identity holds for every triple (a,b,n) under the same outer quantifiers as the bound.",
+      "scope_and_credit": "F. V. Weinstein, Conjecture 3.3, printed page 207. The conjecture first appears among arXiv versions in v3 on 6 February 2021.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "adc18f0e1fcfc8b5afddf24bb3de1f595818c10401b00ddf5a6d1fea3939f016",
+  "repository": "lean4human/L4H-20261208-080622-55EE-WeinsteinFibonacciIntervalResidueBalance",
+  "reviewer_operation": "site-review-LX31-6NZ-ps0dqcTgU21ImXUWluzbC6gZQnOOKrXfK8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed article and arXiv v5 state Conjecture 3.3 immediately after Remark 3.2. The frozen English and Chinese content preserves the §1 indexing and unordered distinct-parts convention, every positive a ≤ b and n, the interval endpoints, residues 0, 1 and 2, and both claims. The finite subset model gives a bijection by strict increase of the allowed Fibonacci numbers. Integer casts preserve signed differences in both claims. Theorem 3.1 establishes unrestricted 3-specialness. Remark 3.2 gives the unrestricted parity bound and cites Zhao’s interval parity result. The unrestricted higher-modulus Conjectures 3.4 and 3.5 appear in v4 and are absent in the fixed article and v5.",
+  "source_digest": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03",
+  "target_id": "proposition"
+}
