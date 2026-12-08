@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080622-55EE-WeinsteinFibonacciIntervalResidueBalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M(a,b)=\\{f_a,f_{a+1},\\ldots,f_b\\}$. For each $i\\in\\{0,1,2\\}$, let $r_i$ be the number of unordered partitions of $n$ into distinct terms of $M(a,b)$ whose number of parts is congruent to $i$ modulo $3$. For every interval and target satisfying the assumptions, prove both assertions.\n\n$$r_i-r_j\\le 1\\qquad\\text{for all }i,j\\in\\{0,1,2\\}.$$\n\n$$(r_0-r_1)(r_0-r_2)(r_1-r_2)=0.$$",
+          "title": "Weinstein’s Conjecture 3.3 on Fibonacci Partitions in an Index Interval",
+          "value": "The problem asks whether the mod-3 balance of the partition counts persists on every finite interval of allowed Fibonacci indices. The product identity records whether two residue classes always have exactly the same count."
+        },
+        "zh": {
+          "statement": "令 $M(a,b)=\\{f_a,f_{a+1},\\ldots,f_b\\}$。对每个 $i\\in\\{0,1,2\\}$，令 $r_i$ 为把 $n$ 写成 $M(a,b)$ 中互不相同的项的无序和、且项数模 $3$ 余 $i$ 的分拆数。对满足假设的每组区间与目标，证明以下两个结论。\n\n$$r_i-r_j\\le 1\\qquad\\text{对所有 }i,j\\in\\{0,1,2\\}.$$\n\n$$(r_0-r_1)(r_0-r_2)(r_1-r_2)=0.$$",
+          "title": "Weinstein 猜想 3.3：斐波那契索引区间内的分拆计数",
+          "value": "本题问，当允许项被限制在任意有限斐波那契索引区间内时，按项数模 3 分类的分拆计数是否仍然均衡。乘积恒等式刻画三个余数类中是否始终至少有两个计数相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. V. Weinstein"
+        ],
+        "locator": "F. V. Weinstein, On a Theorem of J. Shallit Concerning Fibonacci Partitions (DOI 10.46298/cm.10769), §3, Conjecture 3.3, printed p. 207 (PDF p. 5), with the Fibonacci partition convention in §1, p. 203.",
+        "path": "README.md",
+        "prior_credit": "Weinstein posed the interval conjecture. Shallit’s Theorem 2 proves cyclic difference bounds for unrestricted partitions. Weinstein’s Theorem 3.1 proves that the corresponding unrestricted generating polynomial is 3-special. The cited TrureTuring revision formally proves both clauses on every positive inclusive interval in `WeinsteinFullClaim.result`.",
+        "revision": "e89ab90119af7260dc8804bb9fc013bd0feb058d",
+        "sha256": "23819e0ed4eeab0d240ab0d39c53df0b8b55b6391eb68fb2dc76c882ad012e03"
+      },
+      "state": "preparing",
+      "target_digest": "e673e426b4d115e39224a0b6392bfd0fe48edab646c1cfbe869dfe10e29cff54"
+    }
+  }
 }
